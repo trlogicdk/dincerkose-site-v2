@@ -1,0 +1,82 @@
+from sitebuild import Page, write_page
+
+PH = '<span class="placeholder">{}</span>'
+
+
+def build():
+    p = Page("transparenz", "tr")
+    t, h = p.t, p.h
+
+    def row(cells, html=False):
+        f = h if html else t
+        return "<tr>" + "".join(f("td", c) for c in cells) + "</tr>"
+
+    fees_head = "".join(t("th", x) for x in [("Leistung", "Service", "Hizmet"), ("Abrechnung", "Fee basis", "Ücretlendirme"), ("Richtwert", "Guide price", "Gösterge ücret")])
+    fees = [
+        (("Terminplan-Check (DCMA)", "Schedule check (DCMA)", "İş programı kontrolü (DCMA)"), ("kostenlos", "free", "ücretsiz"), ("–", "–", "–")),
+        (("Claim-Check", "Claim check", "Claim kontrolü"), ("kostenlos", "free", "ücretsiz"), ("–", "–", "–")),
+        (("Vorprüfung", "Preliminary review", "Ön inceleme"), ("pauschal", "fixed fee", "sabit"), (PH.format("[● €]"),) * 3),
+        (("Verzögerungsanalyse, Narrative Report", "Delay analysis, narrative report", "Gecikme analizi, narrative rapor"), ("Stundensatz, Obergrenze je Auftrag", "hourly rate, cap per engagement", "saatlik ücret, iş başına tavan"), (PH.format("[● € / Std.]"), PH.format("[● € / hour]"), PH.format("[● € / saat]"))),
+        (("Belastbarkeitsprüfung", "Robustness review", "Dayanıklılık testi"), ("pauschal oder Stunden mit Obergrenze", "fixed fee or hourly, capped", "sabit ya da tavanlı saatlik"), (PH.format("[● €]"),) * 3),
+        (("Prüfung monatlicher Fortschreibungen", "Review of monthly updates", "Aylık güncelleme incelemesi"), ("pauschal je Monat", "fixed monthly fee", "aylık sabit"), (PH.format("[● € / Monat]"), PH.format("[● € / month]"), PH.format("[● € / ay]"))),
+        (("Weiterbildung", "Training", "Eğitim"), ("pauschal je Kurs oder Tag", "fixed per course or day", "kurs ya da gün başına sabit"), (PH.format("[● €]"),) * 3),
+    ]
+    fees_rows = "".join(row(r, html=True) for r in fees)
+
+    data_head = "".join(t("th", x) for x in [("Daten", "Data", "Veri"), ("Wofür", "Purpose", "Amaç"), ("Wo verarbeitet", "Where processed", "Nerede işlenir"), ("Wie lange", "How long", "Ne kadar süre")])
+    data = [
+        (("Datei im DCMA-Check", "File in the DCMA check", "DCMA kontrolündeki dosya"),
+         ("Auswertung", "Analysis", "Analiz"),
+         ("nur in Ihrem Browser – keine Übertragung", "only in your browser – nothing is sent", "yalnızca tarayıcınızda – hiçbir şey gönderilmez"),
+         ("nicht gespeichert", "not stored", "saklanmaz")),
+        (("Kontaktanfrage (E-Mail)", "Enquiry (email)", "İletişim talebi (e-posta)"),
+         ("Beantwortung", "Reply", "Yanıt"),
+         ("E-Mail-Postfach bei Zoho Mail (Rechenzentrum in der EU)", "Mailbox at Zoho Mail (data centre in the EU)", "Zoho Mail e-posta kutusu (AB'deki veri merkezi)"),
+         ("bis zur Erledigung; danach nach gesetzlichen Fristen", "until resolved; then as required by law", "sonuçlanana kadar; sonra yasal sürelere göre")),
+        (("Projektunterlagen für Claim-Check", "Documents for a claim check", "Claim kontrolü için belgeler"),
+         ("Ersteinschätzung", "First view", "İlk değerlendirme"),
+         (PH.format("[festlegen: z. B. verschlüsselter Speicher auf eigenem Gerät]"), PH.format("[decide: e.g. encrypted storage on own device]"), PH.format("[belirleyin: örn. kendi cihazda şifreli depolama]")),
+         (PH.format("[festlegen: z. B. Löschung 30 Tage nach Ersteinschätzung]"), PH.format("[decide: e.g. deleted 30 days after the first view]"), PH.format("[belirleyin: örn. ilk değerlendirmeden 30 gün sonra silinir]"))),
+        (("Projektunterlagen im Auftrag", "Documents in an engagement", "İş kapsamındaki belgeler"),
+         ("Analyse und Bericht", "Analysis and report", "Analiz ve rapor"),
+         (PH.format("[festlegen]"), PH.format("[decide]"), PH.format("[belirleyin]")),
+         (PH.format("[festlegen: Löschung oder Rückgabe nach Abschluss, Frist]"), PH.format("[decide: deletion or return after completion, period]"), PH.format("[belirleyin: iş bitince silme ya da iade, süre]"))),
+        (("Einsatz von KI-Werkzeugen", "Use of AI tools", "Yapay zekâ araçlarının kullanımı"),
+         ("Unterstützung bei Auswertung und Text", "Support with analysis and drafting", "Analiz ve metin yazımında destek"),
+         (PH.format("[festlegen: Anbieter, Serverstandort, ob nur mit Ihrer schriftlichen Zustimmung und nur anonymisiert]"), PH.format("[decide: provider, server location, whether only with your written consent and anonymised]"), PH.format("[belirleyin: sağlayıcı, sunucu yeri, yalnızca yazılı onayınızla ve anonimleştirilmiş mi]")),
+         (PH.format("[festlegen]"), PH.format("[decide]"), PH.format("[belirleyin]"))),
+    ]
+    data_rows = "".join(row(r, html=True) for r in data)
+
+    body = f"""    <section class="page-hero">
+      <div class="container">
+        {t('p', ('Transparenz', 'Transparency', 'Şeffaflık'), cls='kicker')}
+        {t('h1', ('Preise, Daten, Unabhängigkeit', 'Fees, data, independence', 'Ücret, veri, bağımsızlık'))}
+        {t('p', ('Was etwas kostet, wo Ihre Unterlagen bleiben und wie ich Interessenkonflikte ausschließe – bevor Sie mir eine Datei schicken.', 'What things cost, where your documents stay and how I rule out conflicts of interest – before you send me a single file.', 'Bir şeyin maliyeti, belgelerinizin nerede kaldığı ve çıkar çatışmasını nasıl önlediğim – bana tek bir dosya göndermeden önce.'), cls='lead')}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container prose">
+        {t('h2', ('Preise', 'Fees', 'Ücretler'))}
+        {t('p', ('Kein Auftrag ohne schriftlichen Umfang und Obergrenze. Wird mehr Aufwand nötig, frage ich vorher – ohne Ihre Zustimmung wird die Obergrenze nicht überschritten.', 'No engagement without a written scope and cap. If more work becomes necessary, I ask first – the cap is never exceeded without your approval.', 'Yazılı kapsam ve üst sınır olmadan iş yok. Daha fazla çalışma gerekirse önce sorarım – onayınız olmadan üst sınır aşılmaz.'))}
+        <div class="table-wrap"><table class="data-table"><thead><tr>{fees_head}</tr></thead><tbody>{fees_rows}</tbody></table></div>
+        {h('p', ('<span class="placeholder">[Hinweis zur Umsatzsteuer prüfen: derzeit Kleinunternehmer nach § 19 UStG – keine Umsatzsteuer ausgewiesen.]</span>', '<span class="placeholder">[Check the VAT note: currently a small business under § 19 UStG – no VAT charged.]</span>', '<span class="placeholder">[KDV notunu kontrol edin: şu an § 19 UStG kapsamında küçük işletme – KDV gösterilmez.]</span>'))}
+
+        {t('h2', ('Ihre Daten', 'Your data', 'Verileriniz'))}
+        {t('p', ('Grundsatz: so wenig wie möglich, so kurz wie möglich. Auf Wunsch schließe ich vor der Übergabe von Unterlagen eine Vertraulichkeitsvereinbarung und einen Vertrag zur Auftragsverarbeitung.', 'Principle: as little as possible, for as short as possible. On request I sign a confidentiality agreement and a data processing agreement before documents are handed over.', 'İlke: olabildiğince az, olabildiğince kısa süre. İstenirse belgeler teslim edilmeden önce gizlilik sözleşmesi ve veri işleme sözleşmesi imzalarım.'))}
+        <div class="table-wrap"><table class="data-table"><thead><tr>{data_head}</tr></thead><tbody>{data_rows}</tbody></table></div>
+        {h('p', ('Für die Website selbst gilt die <a href="datenschutz.html">Datenschutzerklärung</a>: keine Cookies, keine Analyse- oder Tracking-Werkzeuge.', 'The website itself is covered by the <a href="datenschutz.html">privacy notice</a>: no cookies, no analytics or tracking tools.', 'Sitenin kendisi için <a href="datenschutz.html">gizlilik bildirimi</a> geçerlidir: çerez yok, analiz ya da izleme aracı yok.'))}
+
+        {t('h2', ('Unabhängigkeit und Konfliktprüfung', 'Independence and conflict check', 'Bağımsızlık ve çıkar çatışması kontrolü'))}
+        {t('p', ('Bevor ich Unterlagen öffne, prüfe ich anhand von Projekt und Beteiligten, ob ein Interessenkonflikt besteht. Besteht einer, lehne ich ab und sage Ihnen das – ohne die Unterlagen gelesen zu haben.', 'Before I open any documents, I check the project and the parties for conflicts of interest. If there is one, I decline and tell you so – without having read the documents.', 'Herhangi bir belgeyi açmadan önce proje ve taraflar üzerinden çıkar çatışması olup olmadığını kontrol ederim. Varsa, belgeleri okumadan reddeder ve size bildiririm.'))}
+        {t('p', ('Meine Analysen folgen der Datenlage, nicht dem gewünschten Ergebnis. Auch im Auftrag einer Partei gilt: Was sich nicht belegen lässt, steht nicht im Bericht.', 'My analyses follow the records, not the desired outcome. Even when instructed by one party: what cannot be evidenced does not go into the report.', 'Analizlerim istenen sonucu değil kayıtları izler. Bir tarafın talimatıyla çalışırken de geçerlidir: Kanıtlanamayan şey rapora girmez.'))}
+
+        {t('h2', ('Reproduzierbarkeit', 'Reproducibility', 'Yeniden üretilebilirlik'))}
+        {t('p', ('Jeder Bericht nennt die Quelldateien mit Prüfsumme (SHA-256), die Datenstichtage, die Methode und die Version des Berechnungskerns. Die Gegenseite kann damit jedes Ergebnis selbst nachrechnen – und ich auch, Jahre später.', 'Every report lists the source files with checksum (SHA-256), the data dates, the method and the version of the calculation engine. The other side can recalculate every result – and so can I, years later.', 'Her rapor kaynak dosyaları sağlama toplamıyla (SHA-256), veri tarihlerini, yöntemi ve hesaplama motorunun sürümünü listeler. Karşı taraf her sonucu kendisi yeniden hesaplayabilir – ben de yıllar sonra.'))}
+      </div>
+    </section>"""
+
+    write_page(p, ("Preise & Daten | Dincer Kose", "Fees & data | Dincer Kose", "Ücret ve veri | Dincer Kose"),
+               "Preise mit schriftlicher Obergrenze, Umgang mit Projektunterlagen, Konfliktprüfung und Reproduzierbarkeit.",
+               body, current="transparenz.html")
