@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'self'">
+  <meta name="description" content="Kostenloser DCMA-14-Check für Primavera-P6- (XER) und MS-Project-Terminpläne (XML). Die Auswertung läuft lokal im Browser – keine Datei wird hochgeladen.">
+  <meta name="theme-color" content="#17201f">
+  <title>DCMA-14-Check | Dincer Kose</title>
+  <link rel="canonical" href="https://www.dincerkose.com/dcma.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.dincerkose.com/dcma.html">
+  <meta property="og:title" content="Kostenloser DCMA-14-Check für Terminpläne">
+  <meta property="og:description" content="Primavera P6 (XER) und MS Project (XML) – lokal im Browser geprüft, ohne Upload.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="dcma-core.js" defer></script>
+  <script src="dcma-cpm.js" defer></script>
+  <script src="dcma-checks.js" defer></script>
+  <script src="dcma-xlsx.js" defer></script>
+  <script src="dcma-app.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body data-title-key="titleDcma">
+  <a class="skip-link" href="#main" data-i18n="skip">Zum Inhalt</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Dincer Kose"><strong>Dincer Kose</strong><span data-i18n="role">Projektsteuerung & Terminplanung</span></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu><span></span><span></span><span class="sr-only" data-i18n="menu">Menü</span></button>
+      <nav id="navigation" class="navigation" aria-label="Hauptnavigation" data-nav>
+        <a href="index.html#training" data-i18n="navTraining">Weiterbildung</a>
+        <a href="dcma.html" class="nav-tool" aria-current="page" data-i18n="navTool">DCMA-Check</a>
+        <a href="index.html#contact" data-i18n="navContact">Kontakt</a>
+      </nav>
+      <div class="languages" aria-label="Sprache"><button type="button" data-lang="de" class="active">DE</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="tr">TR</button></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker" data-i18n="dKicker">Kostenloses Werkzeug</p>
+        <h1 data-i18n="dTitle">DCMA-14-Check für Terminpläne</h1>
+        <p class="lead" data-i18n="dLead">Ein schneller, nachvollziehbarer Gesundheitscheck Ihres Terminplans: die 14 DCMA-Kriterien und weitere Prüfungen zu Logik, Fortschreibung, kritischem Pfad und Baseline – mit Excel-Bericht. Für Primavera P6 (XER) und Microsoft Project (XML).</p>
+        <div class="privacy-box"><span aria-hidden="true">🔒</span><span data-i18n="dPrivacy">Ihre Datei verlässt Ihr Gerät nicht. Die Auswertung erfolgt ausschließlich lokal in Ihrem Browser; es findet keine Übertragung an einen Server statt. Sie können die Seite nach dem Laden sogar offline verwenden.</span></div>
+      </div>
+    </section>
+
+    <section class="tool-wrap">
+      <div class="container">
+        <div class="no-print">
+          <label class="drop" data-drop>
+            <input type="file" accept=".xer,.xml" multiple class="sr-only" data-file>
+            <strong data-i18n="dDrop">Datei hierher ziehen oder auswählen</strong>
+            <span data-i18n="dDropHint">.xer (Primavera P6) oder .xml (MS Project MSPDI) · optional zusätzlich eine Baseline-Datei</span>
+          </label>
+          <div class="tool-row">
+            <button type="button" class="button" data-demo data-i18n="dDemo">Beispieldatei laden</button>
+            <span class="fineprint" data-i18n="dDemoHint">Fiktive Kläranlage mit absichtlich eingebauten Schwächen.</span>
+          </div>
+          <div class="msg hidden" data-msg role="alert"></div>
+
+          <div class="select-grid hidden" data-selects>
+            <label><span data-i18n="dSelProject">Zu prüfendes Projekt / Update</span><select data-sel-project></select></label>
+            <label><span data-i18n="dSelBaseline">Baseline für Kriterien 11 und 14 (optional)</span><select data-sel-baseline></select></label>
+            <p class="fineprint trend-note" data-i18n="dTrendSoon">Hinweis: Hier wird ein Update mit seiner Baseline verglichen (Kriterien 11, 14, E01, E02). Der Vergleich zweier Updates (Trend: Terminverschiebung, Änderung des kritischen Pfads, Pufferabbau) folgt in Kürze.</p>
+          </div>
+        </div>
+
+        <div class="hidden" data-results>
+          <dl class="summary" data-summary></dl>
+          <div class="score"><b data-score></b><span data-score-text></span></div>
+          <p class="score-ext" data-score-ext></p>
+          <div class="tool-row no-print">
+            <button type="button" class="button primary" data-xlsx data-i18n="dXlsx">Excel-Bericht herunterladen</button>
+            <button type="button" class="button" data-csv data-i18n="dCsv">CSV exportieren</button>
+            <button type="button" class="button" data-print data-i18n="dPrint">Drucken / PDF</button>
+            <span class="fineprint" data-i18n="dClickHint">Zeile anklicken, um die betroffenen Vorgänge zu sehen.</span>
+          </div>
+          <table class="checks">
+            <thead><tr><th>#</th><th data-i18n="dColCrit">Kriterium</th><th class="num hide-sm" data-i18n="dColCount">Anzahl</th><th class="num" data-i18n="dColResult">Ergebnis</th><th class="num hide-sm" data-i18n="dColThr">Schwelle</th><th data-i18n="dColStatus">Status</th></tr></thead>
+            <tbody data-tbody></tbody>
+          </table>
+
+          <div class="caveats">
+            <h3 data-i18n="dCavTitle">Einordnung der Ergebnisse</h3>
+            <ul>
+              <li data-i18n="dCav1">Die DCMA-Kriterien sind Indikatoren für die technische Qualität eines Terminplans – kein Gütesiegel und keine Aussage zur vertraglichen Angemessenheit oder zu Verantwortlichkeiten für Verzögerungen.</li>
+              <li data-i18n="dCav2">Grundgesamtheit: unvollständige Vorgänge und Meilensteine; LOE- und WBS-Sammelvorgänge sind ausgeschlossen. Start- und Endmeilensteine dürfen ohne Vorgänger bzw. Nachfolger sein.</li>
+              <li data-i18n="dCav3">„Hoch“ bedeutet mehr als 44 Arbeitstage. Kriterium 13 (CPLI) ist eine Näherung auf Basis einer 5-Tage-Woche. Kriterium 12 (Critical Path Test) wird lokal mit der quelloffenen CPM-Engine cpp-cpm-engine (MIT, Critical Path Partners) neu berechnet.</li>
+              <li data-i18n="dCav4">Kriterien 11 und 14 benötigen eine Baseline. Bei P6 wählen Sie dazu ein Baseline-Projekt aus derselben oder einer zweiten XER-Datei (Zuordnung über die Activity ID); bei MS Project wird die Baseline 0 aus der Datei verwendet.</li>
+              <li data-i18n="dCav5">Die weiteren Prüfungen (Ebenen B–E) setzen die Grundsätze des GAO Schedule Assessment Guide (GAO-16-89G) in messbare Kriterien um. Die GAO nennt keine Zahlenwerte; Schwellen wie „6 Vorgänger“ bei Merge-Hotspots sind Voreinstellungen dieses Werkzeugs.</li>
+            </ul>
+          </div>
+          <div class="cta-box">
+            <p data-i18n="dCta">Ein DCMA-Ergebnis zeigt, wo genauer hingesehen werden sollte – nicht, warum. Wie man Terminpläne belastbar aufbaut, prüft und Verzögerungen nachvollziehbar analysiert, vermittle ich in praxisnahen Weiterbildungen und Inhouse-Schulungen.</p>
+            <a class="button" href="index.html#contact" data-i18n="dCtaBtn">Weiterbildung anfragen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-top"><strong>Dincer Kose</strong><nav class="footer-links" aria-label="Rechtliches"><a href="index.html" data-i18n="navHome">Startseite</a><a href="impressum.html" data-i18n="navImprint">Impressum</a><a href="datenschutz.html" data-i18n="navPrivacy">Datenschutz</a><span>© <span data-year></span></span></nav></div><div class="container disclaimer" data-i18n="dDisclaimer">Dieses Werkzeug wird unentgeltlich und ohne Gewähr bereitgestellt. Die Ergebnisse sind automatisiert erzeugte Kennzahlen und ersetzen keine fachliche Prüfung. DCMA bezeichnet die Defense Contract Management Agency (USA); dieses Werkzeug steht in keiner Verbindung zu ihr. Primavera ist eine Marke der Oracle Corporation, Microsoft Project eine Marke der Microsoft Corporation.</div><div class="container disclaimer credits">cpp-cpm-engine © Dana Fitkowski / Critical Path Partners – MIT License · <a href="https://github.com/danafitkowski/cpp-cpm-engine" rel="noopener">github.com/danafitkowski/cpp-cpm-engine</a> · <a href="licenses/cpp-cpm-engine-LICENSE.txt">License</a></div></footer>
+</body>
+</html>
