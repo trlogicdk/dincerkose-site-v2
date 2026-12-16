@@ -2,6 +2,10 @@ from sitebuild import Page, write_page
 
 PH = '<span class="placeholder">{}</span>'
 
+# Richtwerte anzeigen? Für die Vorschau (Abstimmung mit dem Arbeitgeber) bewusst aus.
+# Beim Veröffentlichen auf True setzen; die Werte stehen unten in `fees`.
+SHOW_PRICES = False
+
 
 def build():
     p = Page("transparenz", "tr")
@@ -11,7 +15,10 @@ def build():
         f = h if html else t
         return "<tr>" + "".join(f("td", c) for c in cells) + "</tr>"
 
-    fees_head = "".join(t("th", x) for x in [("Leistung", "Service", "Hizmet"), ("Abrechnung", "Fee basis", "Ücretlendirme"), ("Richtwert", "Guide price", "Gösterge ücret")])
+    cols = [("Leistung", "Service", "Hizmet"), ("Abrechnung", "Fee basis", "Ücretlendirme")]
+    if SHOW_PRICES:
+        cols.append(("Richtwert", "Guide price", "Gösterge ücret"))
+    fees_head = "".join(t("th", x) for x in cols)
     E = (PH.format("[● €]"),) * 3
     HR = ("190 € / Std.", "€190 / hour", "190 € / saat")
     HRC = ("190 € / Std., Obergrenze je Auftrag", "€190 / hour, capped per engagement", "190 € / saat, iş başına tavan")
@@ -37,7 +44,9 @@ def build():
         (("L-13 Schulungen", "L-13 Training courses", "L-13 Eğitimler"), ("Tagessatz, bis 8 Teilnehmende", "day rate, up to 8 participants", "günlük, en fazla 8 katılımcı"), ("1.520 € / Tag", "€1,520 / day", "1.520 € / gün")),
         (("L-14 Team-Befähigung", "L-14 Team enablement", "L-14 Ekip yetkinleştirme"), ("pauschal nach Angebot", "fixed fee by quote", "teklife göre sabit"), ("ab 1.520 € / Tag", "from €1,520 / day", "1.520 € / gün'den")),
     ]
-    fees_rows = "".join(row(r, html=True) for r in fees)
+    vat_note = h('p', ('<span class="placeholder">[Hinweis zur Umsatzsteuer prüfen: derzeit Kleinunternehmer nach § 19 UStG – keine Umsatzsteuer ausgewiesen.]</span>', '<span class="placeholder">[Check the VAT note: currently a small business under § 19 UStG – no VAT charged.]</span>', '<span class="placeholder">[KDV notunu kontrol edin: şu an § 19 UStG kapsamında küçük işletme – KDV gösterilmez.]</span>'))
+    fees_rows = "".join(row(r if SHOW_PRICES else r[:2], html=True) for r in fees)
+    on_request = t('p', ('Richtwerte und ein schriftliches Angebot erhalten Sie auf Anfrage – kostenlos und unverbindlich.', 'Guide prices and a written quote are available on request – free and without obligation.', 'Gösterge ücretleri ve yazılı teklifi talep üzerine, ücretsiz ve bağlayıcı olmadan alırsınız.'))
 
     data_head = "".join(t("th", x) for x in [("Daten", "Data", "Veri"), ("Wofür", "Purpose", "Amaç"), ("Wo verarbeitet", "Where processed", "Nerede işlenir"), ("Wie lange", "How long", "Ne kadar süre")])
     data = [
@@ -68,7 +77,7 @@ def build():
       <div class="container">
         {t('p', ('Transparenz', 'Transparency', 'Şeffaflık'), cls='kicker')}
         {t('h1', ('Preise, Daten, Unabhängigkeit', 'Fees, data, independence', 'Ücret, veri, bağımsızlık'))}
-        {t('p', ('Was etwas kostet, wo Ihre Unterlagen bleiben und wie ich Interessenkonflikte ausschließe – bevor Sie mir eine Datei schicken.', 'What things cost, where your documents stay and how I rule out conflicts of interest – before you send me a single file.', 'Bir şeyin maliyeti, belgelerinizin nerede kaldığı ve çıkar çatışmasını nasıl önlediğim – bana tek bir dosya göndermeden önce.'), cls='lead')}
+        {t('p', ('Wie abgerechnet wird, wo Ihre Unterlagen bleiben und wie ich Interessenkonflikte ausschließe – bevor Sie mir eine Datei schicken.', 'How fees work, where your documents stay and how I rule out conflicts of interest – before you send me a single file.', 'Nasıl ücretlendirildiği, belgelerinizin nerede kaldığı ve çıkar çatışmasını nasıl önlediğim – bana tek bir dosya göndermeden önce.'), cls='lead')}
       </div>
     </section>
 
@@ -77,7 +86,7 @@ def build():
         {t('h2', ('Preise', 'Fees', 'Ücretler'))}
         {t('p', ('Kein Auftrag ohne schriftlichen Umfang und Obergrenze. Wird mehr Aufwand nötig, frage ich vorher – ohne Ihre Zustimmung wird die Obergrenze nicht überschritten.', 'No engagement without a written scope and cap. If more work becomes necessary, I ask first – the cap is never exceeded without your approval.', 'Yazılı kapsam ve üst sınır olmadan iş yok. Daha fazla çalışma gerekirse önce sorarım – onayınız olmadan üst sınır aşılmaz.'))}
         <div class="table-wrap"><table class="data-table"><thead><tr>{fees_head}</tr></thead><tbody>{fees_rows}</tbody></table></div>
-        {h('p', ('<span class="placeholder">[Hinweis zur Umsatzsteuer prüfen: derzeit Kleinunternehmer nach § 19 UStG – keine Umsatzsteuer ausgewiesen.]</span>', '<span class="placeholder">[Check the VAT note: currently a small business under § 19 UStG – no VAT charged.]</span>', '<span class="placeholder">[KDV notunu kontrol edin: şu an § 19 UStG kapsamında küçük işletme – KDV gösterilmez.]</span>'))}
+        {vat_note if SHOW_PRICES else on_request}
 
         {t('h2', ('Ihre Daten', 'Your data', 'Verileriniz'))}
         {t('p', ('Grundsatz: so wenig wie möglich, so kurz wie möglich. Auf Wunsch schließe ich vor der Übergabe von Unterlagen eine Vertraulichkeitsvereinbarung und einen Vertrag zur Auftragsverarbeitung.', 'Principle: as little as possible, for as short as possible. On request I sign a confidentiality agreement and a data processing agreement before documents are handed over.', 'İlke: olabildiğince az, olabildiğince kısa süre. İstenirse belgeler teslim edilmeden önce gizlilik sözleşmesi ve veri işleme sözleşmesi imzalarım.'))}
