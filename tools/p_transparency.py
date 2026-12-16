@@ -13,8 +13,8 @@ def build():
 
     fees_head = "".join(t("th", x) for x in [("Leistung", "Service", "Hizmet"), ("Abrechnung", "Fee basis", "Ücretlendirme"), ("Richtwert", "Guide price", "Gösterge ücret")])
     E = (PH.format("[● €]"),) * 3
-    HR = ("185 € / Std.", "€185 / hour", "185 € / saat")
-    HRC = ("185 € / Std., mit Obergrenze", "€185 / hour, capped", "185 € / saat, tavanlı")
+    HR = ("190 € / Std.", "€190 / hour", "190 € / saat")
+    HRC = ("190 € / Std., Obergrenze je Auftrag", "€190 / hour, capped per engagement", "190 € / saat, iş başına tavan")
     def eur(de, en): return (de, en, de)
     CAP = ("Stundensatz, Obergrenze je Auftrag", "hourly rate, cap per engagement", "saatlik ücret, iş başına tavan")
     FIX = ("pauschal", "fixed fee", "sabit")
@@ -23,10 +23,10 @@ def build():
     D = ("–", "–", "–")
     fees = [
         (("L-01 Baseline-Terminplan", "L-01 Baseline schedule", "L-01 Baz program hazırlama"), ("pauschal, je nach Umfang", "fixed fee, depending on scope", "kapsama göre sabit"), eur("5.000–30.000 €", "€5,000–30,000")),
-        (("L-02 Terminplanprüfung", "L-02 Schedule review", "L-02 İş programı incelemesi"), FIX, eur("1.000 €", "€1,000")),
-        (("L-03 Prüfung einer Fortschreibung", "L-03 Review of an update", "L-03 Bir güncellemenin incelenmesi"), ("Auswertung kostenlos, Stellungnahme pauschal", "analysis free, written comment fixed", "analiz ücretsiz, yorum sabit"), ("Auswertung kostenlos · Stellungnahme 1.000 €", "Analysis free · written comment €1,000", "Analiz ücretsiz · yorum 1.000 €")),
-        (("L-04 Terminrisikoanalyse", "L-04 Schedule risk analysis", "L-04 Zaman riski analizi"), FIX, eur("500–2.000 €", "€500–2,000")),
-        (("L-05 Claim-Check", "L-05 Claim check", "L-05 Claim kontrolü"), FREE, D),
+        (("L-02 Terminplanprüfung", "L-02 Schedule review", "L-02 İş programı incelemesi"), FIX, eur("1.500 €", "€1,500")),
+        (("L-03 Prüfung einer Fortschreibung", "L-03 Review of an update", "L-03 Bir güncellemenin incelenmesi"), ("Auswertung kostenlos, Stellungnahme pauschal", "analysis free, written comment fixed", "analiz ücretsiz, yorum sabit"), ("Auswertung kostenlos · Stellungnahme 950 €", "Analysis free · written comment €950", "Analiz ücretsiz · yorum 950 €")),
+        (("L-04 Terminrisikoanalyse", "L-04 Schedule risk analysis", "L-04 Zaman riski analizi"), FIX, eur("2.000–6.000 €", "€2,000–6,000")),
+        (("L-05 Claim-Check", "L-05 Claim check", "L-05 Claim kontrolü"), ("pauschal, bei Folgeauftrag angerechnet", "fixed, credited against follow-on work", "sabit, devam eden işten düşülür"), eur("300 €", "€300")),
         (("L-06 Vorprüfung", "L-06 Preliminary review", "L-06 Ön inceleme"), FIX, eur("3.000 €", "€3,000")),
         (("L-07 Verzögerungsanalyse", "L-07 Delay analysis", "L-07 Gecikme analizi"), CAP, HR),
         (("L-08 Bauzeitnachtrag, Narrative Report", "L-08 Claim narrative, report", "L-08 Süre uzatım talebi, narrative rapor"), CAP, HR),
@@ -34,8 +34,8 @@ def build():
         (("L-10 Belastbarkeitsprüfung", "L-10 Robustness review", "L-10 Dayanıklılık testi"), FC, HRC),
         (("L-11 Privatgutachten, Streitfall", "L-11 Expert reports, disputes", "L-11 Bilirkişi raporu, uyuşmazlık"), CAP, HR),
         (("L-12 Terminplan-Check (DCMA)", "L-12 Schedule check (DCMA)", "L-12 İş programı kontrolü (DCMA)"), FREE, D),
-        (("L-13 Schulungen", "L-13 Training courses", "L-13 Eğitimler"), ("pauschal je Kurs oder Tag", "fixed per course or day", "kurs ya da gün başına sabit"), E),
-        (("L-14 Team-Befähigung", "L-14 Team enablement", "L-14 Ekip yetkinleştirme"), FIX, E),
+        (("L-13 Schulungen", "L-13 Training courses", "L-13 Eğitimler"), ("Tagessatz, bis 8 Teilnehmende", "day rate, up to 8 participants", "günlük, en fazla 8 katılımcı"), ("1.520 € / Tag", "€1,520 / day", "1.520 € / gün")),
+        (("L-14 Team-Befähigung", "L-14 Team enablement", "L-14 Ekip yetkinleştirme"), ("pauschal nach Angebot", "fixed fee by quote", "teklife göre sabit"), ("ab 1.520 € / Tag", "from €1,520 / day", "1.520 € / gün'den")),
     ]
     fees_rows = "".join(row(r, html=True) for r in fees)
 

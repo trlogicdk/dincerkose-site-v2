@@ -55,9 +55,9 @@ def build_hub():
           "Three monthly windows: when did the delay arise, through which activities, and was it progress or re-planning?",
           "Üç aylık pencere: Gecikme ne zaman, hangi aktiviteler yüzünden oluştu; ilerleme mi, yeniden planlama mı?")),
         ("bericht-claim-check.html", ("Claim-Check", "Claim check", "Claim kontrolü"),
-         ("Die kostenlose Ersteinschätzung auf einer Seite: Ergebnis „gemischt“ – mit Begründung und den fehlenden Nachweisen.",
-          "The free first view on one page: result “mixed” – with reasons and the missing evidence.",
-          "Tek sayfada ücretsiz ilk değerlendirme: sonuç “karışık” – gerekçeleri ve eksik kanıtlarla.")),
+         ("Die Ersteinschätzung auf einer Seite: Ergebnis „gemischt“ – mit Begründung und den fehlenden Nachweisen.",
+          "The first view on one page: result “mixed” – with reasons and the missing evidence.",
+          "Tek sayfada ilk değerlendirme: sonuç “karışık” – gerekçeleri ve eksik kanıtlarla.")),
     ]
     cards_html = "".join(f'<a class="card" href="{u}">{t("h3", a)}{t("p", b)}{t("span", more, cls="more")}</a>' for u, a, b in cards)
     facts = meta(p, [
@@ -302,9 +302,9 @@ def build_claim():
 
     body = hero(p, ("Beispielbericht 3", "Sample report 3", "Örnek rapor 3"),
                 ("Claim-Check", "Claim check", "Claim kontrolü"),
-                ("Die kostenlose Ersteinschätzung: Trägt die terminliche Datenlage einen Anspruch auf Bauzeitverlängerung für die Verzögerung im November 2026?",
-                 "The free first view: do the schedule records support an extension of time for the delay in November 2026?",
-                 "Ücretsiz ilk değerlendirme: Zamana ilişkin kayıtlar Kasım 2026'daki gecikme için bir süre uzatımı talebini destekliyor mu?")) + f"""
+                ("Die Ersteinschätzung: Trägt die terminliche Datenlage einen Anspruch auf Bauzeitverlängerung für die Verzögerung im November 2026?",
+                 "The first view: do the schedule records support an extension of time for the delay in November 2026?",
+                 "İlk değerlendirme: Zamana ilişkin kayıtlar Kasım 2026'daki gecikme için bir süre uzatımı talebini destekliyor mu?")) + f"""
     <section class="section">
       <div class="container prose">
         {meta(p, [(("Projekt", "Project", "Proje"), PROJECT),
@@ -326,7 +326,7 @@ def build_claim():
       </div>
     </section>"""
     write_page(p, ("Claim-Check (Beispiel) | Dincer Kose", "Claim check (sample) | Dincer Kose", "Claim kontrolü (örnek) | Dincer Kose"),
-               "Beispiel einer kostenlosen Ersteinschätzung an einem fiktiven Projekt: Ergebnis gemischt, mit Ereignissen, Prüffragen und Empfehlung.",
+               "Beispiel einer Ersteinschätzung an einem fiktiven Projekt: Ergebnis gemischt, mit Ereignissen, Prüffragen und Empfehlung.",
                body, current="beispiele.html")
 
 

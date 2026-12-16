@@ -50,10 +50,10 @@ def build():
          ("Kostenloser DCMA-Check im Browser. Ihre Datei verlässt Ihr Gerät nicht.",
           "Free DCMA check in your browser. Your file never leaves your device.",
           "Tarayıcıda ücretsiz DCMA kontrolü. Dosyanız cihazınızdan çıkmaz.")),
-        (("Kostenloser Claim-Check", "Free claim check", "Ücretsiz claim kontrolü"),
-         ("Eine Seite, ehrliche Ersteinschätzung: tragfähig, gemischt oder schwach.",
-          "One page, an honest first view: strong, mixed or weak.",
-          "Tek sayfa, dürüst bir ilk değerlendirme: güçlü, karışık ya da zayıf.")),
+        (("Claim-Check", "Claim check", "Claim kontrolü"),
+         ("Eine Seite, ehrliche Ersteinschätzung: tragfähig, gemischt oder schwach. Die Gebühr wird bei Folgeauftrag angerechnet.",
+          "One page, an honest first view: strong, mixed or weak. The fee is credited against any follow-on work.",
+          "Tek sayfa, dürüst bir ilk değerlendirme: güçlü, karışık ya da zayıf. Ücret, devam eden işten düşülür.")),
         (("Vorprüfung mit Kostenrahmen", "Preliminary review with a fee cap", "Ücret tavanlı ön inceleme"),
          ("Datenlage, Vertragsgrundlagen, passende Methode – und eine klare Empfehlung, ob sich der nächste Schritt lohnt.",
           "Records, contract basis, the right method – and a clear recommendation whether the next step is worth it.",
@@ -99,9 +99,9 @@ def build():
           "Üç aylık pencere, ilerleme ve revizyon etkileri ayrı, kritik yolun kayması.")),
         ("bericht-claim-check.html",
          ("Claim-Check", "Claim check", "Claim kontrolü"),
-         ("Die einseitige Ersteinschätzung, die Sie kostenlos erhalten – am Beispiel.",
-          "The one-page first view you receive free of charge – shown on an example.",
-          "Ücretsiz aldığınız tek sayfalık ilk değerlendirme – bir örnek üzerinde.")),
+         ("Die einseitige Ersteinschätzung – am Beispiel.",
+          "The one-page first view – shown on an example.",
+          "Tek sayfalık ilk değerlendirme – bir örnek üzerinde.")),
     ]
     more = ("Bericht ansehen →", "View report →", "Raporu görün →")
     cards_html = "".join(
@@ -130,7 +130,7 @@ def build():
 
     topics = [
         ("Scheduling", ("Baseline-Terminplan / Terminplanprüfung", "Baseline schedule / schedule review", "Baz program / program incelemesi")),
-        ("Claim check", ("Kostenloser Claim-Check", "Free claim check", "Ücretsiz claim kontrolü")),
+        ("Claim check", ("Claim-Check", "Claim check", "Claim kontrolü")),
         ("Preliminary review", ("Vorprüfung / Verzögerungsanalyse", "Preliminary review / delay analysis", "Ön inceleme / gecikme analizi")),
         ("Narrative report", ("Bauzeitnachtrag / Narrative Report", "Claim narrative / report", "Narrative rapor / süre uzatım talebi")),
         ("Schedule review", ("Terminplanprüfung", "Schedule review", "İş programı incelemesi")),

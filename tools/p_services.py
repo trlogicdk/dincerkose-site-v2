@@ -7,7 +7,7 @@ F_FREE = ("Kostenlos", "Free", "Ücretsiz")
 F_FIXED = ("Pauschal, vorab vereinbart", "Fixed fee, agreed in advance", "Önceden kararlaştırılan sabit ücret")
 F_CAP = ("Stundensatz mit schriftlicher Obergrenze", "Hourly rate with a written cap", "Yazılı üst sınırlı saatlik ücret")
 F_FIXCAP = ("Pauschal oder Stunden mit Obergrenze", "Fixed fee or hourly, capped", "Sabit ya da tavanlı saatlik ücret")
-F_COURSE = ("Pauschal je Kurs oder Tag", "Fixed per course or day", "Kurs ya da gün başına sabit")
+F_COURSE = ("Tagessatz", "Day rate", "Günlük ücret")
 
 
 def build():
@@ -54,13 +54,13 @@ def build():
     ]
     # ---------------------------------------------------------------- B
     group_b = [
-        svc("L-05", ("Claim-Check", "Claim check", "Claim kontrolü"), FREE,
+        svc("L-05", ("Claim-Check", "Claim check", "Claim kontrolü"), None,
             ("Eine einseitige Ersteinschätzung, ob die terminliche Datenlage einen Anspruch trägt: tragfähig, gemischt oder schwach – mit Begründung und den Lücken, die zu schließen wären.",
              "A one-page first view of whether the schedule records support a claim: strong, mixed or weak – with reasons and the gaps to close.",
              "Zamana ilişkin kayıtların bir talebi destekleyip desteklemediğine dair tek sayfalık ilk değerlendirme: güçlü, karışık ya da zayıf – gerekçeleri ve kapatılması gereken eksiklerle."),
             ("Einseitige Ersteinschätzung", "One-page first view", "Tek sayfalık ilk değerlendirme"),
             ("Baseline, Fortschreibungen, kurze Ereignisbeschreibung", "Baseline, updates, short event description", "Baz program, güncellemeler, kısa olay açıklaması"),
-            ("Kostenlos, nach Konfliktprüfung", "Free, after a conflict check", "Ücretsiz, çıkar çatışması kontrolünden sonra")),
+            ("Pauschal nach Konfliktprüfung, bei Folgeauftrag angerechnet", "Fixed fee after a conflict check, credited against follow-on work", "Çıkar çatışması kontrolünden sonra sabit ücret; devam eden işten düşülür")),
         svc("L-06", ("Vorprüfung", "Preliminary review", "Ön inceleme"), None,
             ("Prüfung von Datenlage und Vertragsgrundlagen – etwa Behinderungsanzeigen nach § 6 Abs. 1 VOB/B oder Mitteilungen nach Klausel 20.2 FIDIC – und Empfehlung der passenden Methode, mit Kostenrahmen.",
              "Review of the records and contractual basis – for example notices of hindrance under § 6(1) VOB/B or notices under FIDIC Sub-Clause 20.2 – and a recommendation of the right method, with a fee estimate.",
@@ -159,7 +159,7 @@ def build():
 
 {group(('Bereich A', 'Area A', 'Alan A'), ('Terminplanung', 'Scheduling', 'Planlama'), ('Baseline erstellen, Terminpläne und Fortschreibungen prüfen, Termine bewerten – jeweils als kurzer, abgegrenzter Auftrag.', 'Building baselines, reviewing schedules and updates, assessing dates – each as a short, bounded assignment.', 'Baz program hazırlama, program ve güncellemeleri inceleme, tarihleri değerlendirme – her biri kısa ve sınırlı bir iş olarak.'), group_a)}
 
-{group(('Bereich B', 'Area B', 'Alan B'), ('Verzögerung und Nachträge', 'Delay and claims', 'Gecikme ve talepler'), ('Erst prüfen, dann entscheiden: Vom kostenlosen Claim-Check bis zum Gutachten. Für Auftragnehmer und Auftraggeber.', 'Check first, then decide: from the free claim check to an expert report. For contractors and employers.', 'Önce kontrol, sonra karar: ücretsiz claim kontrolünden bilirkişi raporuna kadar. Yükleniciler ve işverenler için.'), group_b)}
+{group(('Bereich B', 'Area B', 'Alan B'), ('Verzögerung und Nachträge', 'Delay and claims', 'Gecikme ve talepler'), ('Erst prüfen, dann entscheiden: Vom Claim-Check bis zum Gutachten. Für Auftragnehmer und Auftraggeber.', 'Check first, then decide: from the claim check to an expert report. For contractors and employers.', 'Önce kontrol, sonra karar: claim kontrolünden bilirkişi raporuna kadar. Yükleniciler ve işverenler için.'), group_b)}
 
     <section class="section">
       <div class="container"><div class="note-box">{h('p', ('<strong>Keine Rechtsberatung.</strong> Ich liefere die terminliche Analyse und deren Darstellung. Ob und in welcher Höhe ein Anspruch rechtlich besteht, beurteilt Ihre Rechtsanwältin oder Ihr Rechtsanwalt; mit Ihrer Kanzlei arbeite ich gern zusammen.', '<strong>No legal advice.</strong> I provide the time-related analysis and its presentation. Whether a claim exists in law, and in what amount, is for your lawyer to assess; I am happy to work alongside your legal team.', '<strong>Hukuki danışmanlık değildir.</strong> Ben zamana ilişkin analizi ve sunumunu hazırlarım. Bir talebin hukuken var olup olmadığını ve tutarını avukatınız değerlendirir; hukuk büronuzla birlikte çalışmaktan memnuniyet duyarım.'))}</div></div>
@@ -176,7 +176,7 @@ def build():
 
     <section class="section">
       <div class="container section-grid">
-        <div class="section-intro">{t('h2', ('Eine Leistung anfragen', 'Ask for a service', 'Bir hizmet talep edin'))}{t('p', ('Nennen Sie einfach die Nummer der Leistung. Am einfachsten beginnen Sie mit dem kostenlosen Claim-Check (L-05) oder Terminplan-Check (L-12).', 'Just quote the service number. The easiest start is the free claim check (L-05) or schedule check (L-12).', 'Hizmetin numarasını belirtmeniz yeterli. En kolay başlangıç ücretsiz claim kontrolü (L-05) ya da iş programı kontrolüdür (L-12).'))}</div>
+        <div class="section-intro">{t('h2', ('Eine Leistung anfragen', 'Ask for a service', 'Bir hizmet talep edin'))}{t('p', ('Nennen Sie einfach die Nummer der Leistung. Am einfachsten beginnen Sie mit dem Claim-Check (L-05) oder dem kostenlosen Terminplan-Check (L-12).', 'Just quote the service number. The easiest start is the claim check (L-05) or the free schedule check (L-12).', 'Hizmetin numarasını belirtmeniz yeterli. En kolay başlangıç claim kontrolü (L-05) ya da ücretsiz iş programı kontrolüdür (L-12).'))}</div>
         <div class="actions"><a class="button primary" href="index.html#contact" data-i18n="{p._put(('Anfrage stellen', 'Send an enquiry', 'Talep gönderin'))}">Anfrage stellen</a><a class="button" href="transparenz.html" data-i18n="{p._put(('Preise & Daten', 'Fees & data', 'Ücret ve veri'))}">Preise &amp; Daten</a></div>
       </div>
     </section>"""
