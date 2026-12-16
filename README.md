@@ -41,6 +41,7 @@ Alle offenen Stellen sind auf den Seiten **gelb markiert** (`class="placeholder"
       `tools/p_services.py` und `tools/p_transparency.py` entfernen.
 - [ ] **„Im Aufbau“-Hinweis entfernen:** `BANNER` in `tools/sitebuild.py` leeren und den Block
       `<div class="construction">` in `dcma.html`, `impressum.html`, `datenschutz.html` löschen.
+- [ ] **`X-Robots-Tag`-Zeile in `_headers` löschen.**
 - [ ] **Indexierung wieder erlauben:** `ROBOTS` in `tools/sitebuild.py` leeren, `<meta name="robots" content="noindex, nofollow">`
       in den drei festen Seiten löschen, `robots.txt` auf `Allow: /` mit Sitemap zurücksetzen.
 
