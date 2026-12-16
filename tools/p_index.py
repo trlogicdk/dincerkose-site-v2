@@ -129,7 +129,7 @@ def build():
     courses_html = "".join(f"<article>{t('h3', a)}{t('p', b)}</article>" for a, b in courses)
 
     topics = [
-        ("Scheduling", ("Terminplanerstellung / Projektsteuerung", "Schedule development / project controls", "İş programı hazırlama / proje kontrol")),
+        ("Scheduling", ("Baseline-Terminplan / Terminplanprüfung", "Baseline schedule / schedule review", "Baz program / program incelemesi")),
         ("Claim check", ("Kostenloser Claim-Check", "Free claim check", "Ücretsiz claim kontrolü")),
         ("Preliminary review", ("Vorprüfung / Verzögerungsanalyse", "Preliminary review / delay analysis", "Ön inceleme / gecikme analizi")),
         ("Narrative report", ("Bauzeitnachtrag / Narrative Report", "Claim narrative / report", "Narrative rapor / süre uzatım talebi")),
@@ -192,7 +192,7 @@ def build():
 
     <section class="section" id="training">
       <div class="container section-grid">
-        <div class="section-intro"><p class="kicker" data-i18n="trainingKicker">Weiterbildung</p><h2 data-i18n="trainingTitle">Praxisnahes Wissen für Planung und Projektsteuerung.</h2><p data-i18n="trainingLead">Für Einzelpersonen, kleine Gruppen und Unternehmen – online, vor Ort oder als Inhouse-Schulung. Geübt wird an Beispielprojekten.</p></div>
+        <div class="section-intro"><p class="kicker" data-i18n="trainingKicker">Weiterbildung</p><h2 data-i18n="trainingTitle">Praxisnahes Wissen für Planung und Terminsteuerung.</h2><p data-i18n="trainingLead">Für Einzelpersonen, kleine Gruppen und Unternehmen – online, vor Ort oder als Inhouse-Schulung. Geübt wird an Beispielprojekten.</p></div>
         <div class="item-list">{courses_html}</div>
       </div>
     </section>

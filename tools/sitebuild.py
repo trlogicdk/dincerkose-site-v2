@@ -89,7 +89,7 @@ def header(current):
 {BANNER}
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Dincer Kose"><strong>Dincer Kose</strong><span data-i18n="role">Projektsteuerung &amp; Terminplanung</span></a>
+      <a class="brand" href="index.html" aria-label="Dincer Kose"><strong>Dincer Kose</strong><span data-i18n="role">Terminplanung &amp; Weiterbildung</span></a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu><span></span><span></span><span class="sr-only" data-i18n="menu">Menü</span></button>
       <nav id="navigation" class="navigation" aria-label="Hauptnavigation" data-nav>
         {nav}

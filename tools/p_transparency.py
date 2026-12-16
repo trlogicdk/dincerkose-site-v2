@@ -14,28 +14,26 @@ def build():
     fees_head = "".join(t("th", x) for x in [("Leistung", "Service", "Hizmet"), ("Abrechnung", "Fee basis", "Ücretlendirme"), ("Richtwert", "Guide price", "Gösterge ücret")])
     E = (PH.format("[● €]"),) * 3
     HR = (PH.format("[● € / Std.]"), PH.format("[● € / hour]"), PH.format("[● € / saat]"))
-    MO = (PH.format("[● € / Monat]"), PH.format("[● € / month]"), PH.format("[● € / ay]"))
     CAP = ("Stundensatz, Obergrenze je Auftrag", "hourly rate, cap per engagement", "saatlik ücret, iş başına tavan")
     FIX = ("pauschal", "fixed fee", "sabit")
     FC = ("pauschal oder Stunden mit Obergrenze", "fixed fee or hourly, capped", "sabit ya da tavanlı saatlik")
     FREE = ("kostenlos", "free", "ücretsiz")
     D = ("–", "–", "–")
     fees = [
-        (("L-01 Terminplanerstellung", "L-01 Schedule development", "L-01 İş programı hazırlama"), CAP, HR),
+        (("L-01 Baseline-Terminplan", "L-01 Baseline schedule", "L-01 Baz program hazırlama"), FIX, E),
         (("L-02 Terminplanprüfung", "L-02 Schedule review", "L-02 İş programı incelemesi"), FIX, E),
-        (("L-03 Fortschreibungen und Reporting", "L-03 Update review and reporting", "L-03 Güncelleme incelemesi ve raporlama"), ("pauschal je Monat", "fixed monthly fee", "aylık sabit"), MO),
-        (("L-04 Projektsteuerung – Termine", "L-04 Project controls – time", "L-04 Proje kontrol – zaman"), CAP, HR),
-        (("L-05 Terminrisikoanalyse", "L-05 Schedule risk analysis", "L-05 Zaman riski analizi"), FC, E),
-        (("L-06 Claim-Check", "L-06 Claim check", "L-06 Claim kontrolü"), FREE, D),
-        (("L-07 Vorprüfung", "L-07 Preliminary review", "L-07 Ön inceleme"), FIX, E),
-        (("L-08 Verzögerungsanalyse", "L-08 Delay analysis", "L-08 Gecikme analizi"), CAP, HR),
-        (("L-09 Bauzeitnachtrag, Narrative Report", "L-09 Claim narrative, report", "L-09 Süre uzatım talebi, narrative rapor"), CAP, HR),
-        (("L-10 Terminliche Prüfung von Nachträgen", "L-10 Time review of claims received", "L-10 Gelen taleplerin zaman incelemesi"), FC, E),
-        (("L-11 Belastbarkeitsprüfung", "L-11 Robustness review", "L-11 Dayanıklılık testi"), FC, E),
-        (("L-12 Privatgutachten, Streitfall", "L-12 Expert reports, disputes", "L-12 Bilirkişi raporu, uyuşmazlık"), CAP, HR),
-        (("L-13 Terminplan-Check (DCMA)", "L-13 Schedule check (DCMA)", "L-13 İş programı kontrolü (DCMA)"), FREE, D),
-        (("L-14 Schulungen", "L-14 Training courses", "L-14 Eğitimler"), ("pauschal je Kurs oder Tag", "fixed per course or day", "kurs ya da gün başına sabit"), E),
-        (("L-15 Team-Befähigung", "L-15 Team enablement", "L-15 Ekip yetkinleştirme"), FIX, E),
+        (("L-03 Prüfung einer Fortschreibung", "L-03 Review of an update", "L-03 Bir güncellemenin incelenmesi"), ("pauschal je Prüfung", "fixed per review", "inceleme başına sabit"), E),
+        (("L-04 Terminrisikoanalyse", "L-04 Schedule risk analysis", "L-04 Zaman riski analizi"), FC, E),
+        (("L-05 Claim-Check", "L-05 Claim check", "L-05 Claim kontrolü"), FREE, D),
+        (("L-06 Vorprüfung", "L-06 Preliminary review", "L-06 Ön inceleme"), FIX, E),
+        (("L-07 Verzögerungsanalyse", "L-07 Delay analysis", "L-07 Gecikme analizi"), CAP, HR),
+        (("L-08 Bauzeitnachtrag, Narrative Report", "L-08 Claim narrative, report", "L-08 Süre uzatım talebi, narrative rapor"), CAP, HR),
+        (("L-09 Terminliche Prüfung von Nachträgen", "L-09 Time review of claims received", "L-09 Gelen taleplerin zaman incelemesi"), FC, E),
+        (("L-10 Belastbarkeitsprüfung", "L-10 Robustness review", "L-10 Dayanıklılık testi"), FC, E),
+        (("L-11 Privatgutachten, Streitfall", "L-11 Expert reports, disputes", "L-11 Bilirkişi raporu, uyuşmazlık"), CAP, HR),
+        (("L-12 Terminplan-Check (DCMA)", "L-12 Schedule check (DCMA)", "L-12 İş programı kontrolü (DCMA)"), FREE, D),
+        (("L-13 Schulungen", "L-13 Training courses", "L-13 Eğitimler"), ("pauschal je Kurs oder Tag", "fixed per course or day", "kurs ya da gün başına sabit"), E),
+        (("L-14 Team-Befähigung", "L-14 Team enablement", "L-14 Ekip yetkinleştirme"), FIX, E),
     ]
     fees_rows = "".join(row(r, html=True) for r in fees)
 
