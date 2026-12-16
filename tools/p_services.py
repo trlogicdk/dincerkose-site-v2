@@ -44,13 +44,13 @@ def build():
              "Review of a single schedule update – for employers or contractors: data date, progress, logic changes, movement of the critical path and milestones against the previous version. Each review is a separate, short assignment.",
              "Tek bir güncellemenin incelenmesi – işveren ya da yüklenici için: veri tarihi, ilerleme, mantık değişiklikleri, kritik yolun ve kilometre taşlarının önceki sürüme göre hareketi. Her inceleme ayrı ve kısa bir iştir."),
             ("Kurzbericht zur Fortschreibung", "Short report on the update", "Güncellemeye ilişkin kısa rapor"),
-            ("Fortschreibung und Vorversion als XER/XML", "Update and previous version as XER/XML", "Güncelleme ve önceki sürüm XER/XML olarak"), F_FIXED),
+            ("Fortschreibung und Vorversion als XER/XML", "Update and previous version as XER/XML", "Güncelleme ve önceki sürüm XER/XML olarak"), ("Auswertung kostenlos, schriftliche Stellungnahme pauschal", "Analysis free, written comment at a fixed fee", "Analiz ücretsiz, yazılı yorum sabit ücretle")),
         svc("L-04", ("Terminrisikoanalyse", "Schedule risk analysis", "Zaman riski analizi"), None,
             ("Wie wahrscheinlich ist der Fertigstellungstermin? Monte-Carlo-Simulation auf Basis des Terminplans und eines Risikoregisters – mit P50/P80-Terminen und den Risiken, die den Termin am stärksten treiben.",
              "How likely is the completion date? Monte Carlo simulation based on the schedule and a risk register – with P50/P80 dates and the risks that drive the date most.",
              "Bitiş tarihi ne kadar olası? İş programı ve risk listesine dayalı Monte Carlo simülasyonu – P50/P80 tarihleri ve tarihi en çok etkileyen risklerle."),
             ("Risikobericht mit Wahrscheinlichkeiten", "Risk report with probabilities", "Olasılıklarla risk raporu"),
-            ("Terminplan, Risikoregister", "Schedule, risk register", "İş programı, risk listesi"), F_FIXCAP),
+            ("Terminplan, Risikoregister", "Schedule, risk register", "İş programı, risk listesi"), F_FIXED),
     ]
     # ---------------------------------------------------------------- B
     group_b = [
