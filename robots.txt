@@ -1,4 +1,3 @@
+# Im Aufbau: bis zur Freigabe nicht indexieren. Vor dem Veröffentlichen wiederherstellen.
 User-agent: *
-Allow: /
-
-Sitemap: https://www.dincerkose.com/sitemap.xml
+Disallow: /

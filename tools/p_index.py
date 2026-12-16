@@ -37,7 +37,8 @@ def build():
     t, h = p.t, p.h
 
     focus = "".join(t("li", x) for x in [
-        ("Terminplanprüfung", "Schedule review", "İş programı incelemesi"),
+        ("Terminplanerstellung und -prüfung", "Schedule development and review", "İş programı hazırlama ve inceleme"),
+        ("Fortschreibungen, Reporting, Terminrisiko", "Updates, reporting, schedule risk", "Güncellemeler, raporlama, zaman riski"),
         ("Verzögerungsanalyse (TIA, Windows)", "Delay analysis (TIA, windows)", "Gecikme analizi (TIA, Windows)"),
         ("Bauzeitnachtrag & EOT", "Extension of time & claims", "Süre uzatımı (EOT) ve claim"),
         ("Bauablaufbezogene Darstellung", "Delay narrative reports", "Gecikme anlatım raporu (narrative)"),
@@ -128,6 +129,7 @@ def build():
     courses_html = "".join(f"<article>{t('h3', a)}{t('p', b)}</article>" for a, b in courses)
 
     topics = [
+        ("Scheduling", ("Terminplanerstellung / Projektsteuerung", "Schedule development / project controls", "İş programı hazırlama / proje kontrol")),
         ("Claim check", ("Kostenloser Claim-Check", "Free claim check", "Ücretsiz claim kontrolü")),
         ("Preliminary review", ("Vorprüfung / Verzögerungsanalyse", "Preliminary review / delay analysis", "Ön inceleme / gecikme analizi")),
         ("Narrative report", ("Bauzeitnachtrag / Narrative Report", "Claim narrative / report", "Narrative rapor / süre uzatım talebi")),
@@ -198,7 +200,7 @@ def build():
     <section class="section muted" id="profile">
       <div class="container profile-grid">
         <div><p class="kicker" data-i18n="profileKicker">Profil</p><h2>Dincer Kose</h2></div>
-        <div class="profile-copy">{t('p', ('Ich arbeite seit vielen Jahren als Terminplaner und Projektsteuerer – auf Projekten in der Türkei, im Nahen Osten und in Deutschland. Mein Schwerpunkt liegt auf belastbaren Terminplänen, der Prüfung monatlicher Fortschreibungen und dem Nachweis von Verzögerungen.', 'I have worked for many years as a planner and project controls professional – on projects in Türkiye, the Middle East and Germany. My focus is robust programmes, the review of monthly updates and proving delay.', 'Uzun yıllardır planlamacı ve proje kontrol uzmanı olarak çalışıyorum – Türkiye, Orta Doğu ve Almanya\'daki projelerde. Odak noktam güvenilir iş programları, aylık güncellemelerin incelenmesi ve gecikmenin kanıtlanmasıdır.'))}{h('p', ('<span class="placeholder">[Kurzprofil ergänzen: Jahre Erfahrung, Projektarten, Qualifikationen – nur Angaben, die belegt werden können.]</span>', '<span class="placeholder">[Add short profile: years of experience, project types, qualifications – only facts that can be evidenced.]</span>', '<span class="placeholder">[Kısa profil ekleyin: deneyim yılı, proje türleri, nitelikler – yalnızca belgelenebilen bilgiler.]</span>'))}</div>
+        <div class="profile-copy">{t('p', ('Ich arbeite seit vielen Jahren als Terminplaner und Projektsteuerer – auf Projekten in der Türkei, im Nahen Osten und in Deutschland. Mein Schwerpunkt liegt auf belastbaren Terminplänen, der Prüfung monatlicher Fortschreibungen und dem Nachweis von Verzögerungen.', 'I have worked for many years as a planner and project controls professional – on projects in Türkiye, the Middle East and Germany. My focus is robust programmes, the review of monthly updates and proving delay.', 'Uzun yıllardır planlamacı ve proje kontrol uzmanı olarak çalışıyorum – Türkiye, Orta Doğu ve Almanya\'daki projelerde. Odak noktam güvenilir iş programları, aylık güncellemelerin incelenmesi ve gecikmenin kanıtlanmasıdır.'))}{h('p', ('Zuvor leitete ich sechs Jahre lang Planung und Kostencontrolling bei Teknopark İstanbul (2011–2017), unter anderem für Industrieanlagen, ein Blockheizkraftwerk und eine Kläranlage.', 'Before that, I led planning and cost control at Teknopark İstanbul for six years (2011–2017), including industrial facilities, a combined heat and power plant and a wastewater treatment plant.', 'Öncesinde altı yıl boyunca Teknopark İstanbul\'da planlama ve maliyet kontrolünü yönettim (2011–2017); aralarında endüstriyel tesisler, bir kojenerasyon santrali ve bir atık su arıtma tesisi vardı.'))}{t('p', ('Weiterbildung', 'Training', 'Eğitimler'), cls='kicker')}<ul class="cert-list">{''.join(t('li', x) for x in [('International Construction Contracts and Claims Management – ITU, 2025', 'International Construction Contracts and Claims Management – ITU, 2025', 'International Construction Contracts and Claims Management – ITU, 2025'), ('TILOS – Weg-Zeit-Planung, 2024', 'TILOS – time-location planning, 2024', 'TILOS – zaman-mesafe planlaması, 2024'), ('4D-5D BIM – NIKA, 2021', '4D-5D BIM – NIKA, 2021', '4D-5D BIM – NIKA, 2021'), ('Contracts, Delays and Claims with Primavera P6 – CEM Solutions, 2020', 'Contracts, Delays and Claims with Primavera P6 – CEM Solutions, 2020', 'Contracts, Delays and Claims with Primavera P6 – CEM Solutions, 2020'), ('Time Impact Analysis (SCL/AACE) with Primavera, 2020', 'Time Impact Analysis (SCL/AACE) with Primavera, 2020', 'Time Impact Analysis (SCL/AACE) with Primavera, 2020')])}</ul></div>
       </div>
     </section>
 

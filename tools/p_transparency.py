@@ -12,14 +12,30 @@ def build():
         return "<tr>" + "".join(f("td", c) for c in cells) + "</tr>"
 
     fees_head = "".join(t("th", x) for x in [("Leistung", "Service", "Hizmet"), ("Abrechnung", "Fee basis", "Ücretlendirme"), ("Richtwert", "Guide price", "Gösterge ücret")])
+    E = (PH.format("[● €]"),) * 3
+    HR = (PH.format("[● € / Std.]"), PH.format("[● € / hour]"), PH.format("[● € / saat]"))
+    MO = (PH.format("[● € / Monat]"), PH.format("[● € / month]"), PH.format("[● € / ay]"))
+    CAP = ("Stundensatz, Obergrenze je Auftrag", "hourly rate, cap per engagement", "saatlik ücret, iş başına tavan")
+    FIX = ("pauschal", "fixed fee", "sabit")
+    FC = ("pauschal oder Stunden mit Obergrenze", "fixed fee or hourly, capped", "sabit ya da tavanlı saatlik")
+    FREE = ("kostenlos", "free", "ücretsiz")
+    D = ("–", "–", "–")
     fees = [
-        (("Terminplan-Check (DCMA)", "Schedule check (DCMA)", "İş programı kontrolü (DCMA)"), ("kostenlos", "free", "ücretsiz"), ("–", "–", "–")),
-        (("Claim-Check", "Claim check", "Claim kontrolü"), ("kostenlos", "free", "ücretsiz"), ("–", "–", "–")),
-        (("Vorprüfung", "Preliminary review", "Ön inceleme"), ("pauschal", "fixed fee", "sabit"), (PH.format("[● €]"),) * 3),
-        (("Verzögerungsanalyse, Narrative Report", "Delay analysis, narrative report", "Gecikme analizi, narrative rapor"), ("Stundensatz, Obergrenze je Auftrag", "hourly rate, cap per engagement", "saatlik ücret, iş başına tavan"), (PH.format("[● € / Std.]"), PH.format("[● € / hour]"), PH.format("[● € / saat]"))),
-        (("Belastbarkeitsprüfung", "Robustness review", "Dayanıklılık testi"), ("pauschal oder Stunden mit Obergrenze", "fixed fee or hourly, capped", "sabit ya da tavanlı saatlik"), (PH.format("[● €]"),) * 3),
-        (("Prüfung monatlicher Fortschreibungen", "Review of monthly updates", "Aylık güncelleme incelemesi"), ("pauschal je Monat", "fixed monthly fee", "aylık sabit"), (PH.format("[● € / Monat]"), PH.format("[● € / month]"), PH.format("[● € / ay]"))),
-        (("Weiterbildung", "Training", "Eğitim"), ("pauschal je Kurs oder Tag", "fixed per course or day", "kurs ya da gün başına sabit"), (PH.format("[● €]"),) * 3),
+        (("L-01 Terminplanerstellung", "L-01 Schedule development", "L-01 İş programı hazırlama"), CAP, HR),
+        (("L-02 Terminplanprüfung", "L-02 Schedule review", "L-02 İş programı incelemesi"), FIX, E),
+        (("L-03 Fortschreibungen und Reporting", "L-03 Update review and reporting", "L-03 Güncelleme incelemesi ve raporlama"), ("pauschal je Monat", "fixed monthly fee", "aylık sabit"), MO),
+        (("L-04 Projektsteuerung – Termine", "L-04 Project controls – time", "L-04 Proje kontrol – zaman"), CAP, HR),
+        (("L-05 Terminrisikoanalyse", "L-05 Schedule risk analysis", "L-05 Zaman riski analizi"), FC, E),
+        (("L-06 Claim-Check", "L-06 Claim check", "L-06 Claim kontrolü"), FREE, D),
+        (("L-07 Vorprüfung", "L-07 Preliminary review", "L-07 Ön inceleme"), FIX, E),
+        (("L-08 Verzögerungsanalyse", "L-08 Delay analysis", "L-08 Gecikme analizi"), CAP, HR),
+        (("L-09 Bauzeitnachtrag, Narrative Report", "L-09 Claim narrative, report", "L-09 Süre uzatım talebi, narrative rapor"), CAP, HR),
+        (("L-10 Terminliche Prüfung von Nachträgen", "L-10 Time review of claims received", "L-10 Gelen taleplerin zaman incelemesi"), FC, E),
+        (("L-11 Belastbarkeitsprüfung", "L-11 Robustness review", "L-11 Dayanıklılık testi"), FC, E),
+        (("L-12 Privatgutachten, Streitfall", "L-12 Expert reports, disputes", "L-12 Bilirkişi raporu, uyuşmazlık"), CAP, HR),
+        (("L-13 Terminplan-Check (DCMA)", "L-13 Schedule check (DCMA)", "L-13 İş programı kontrolü (DCMA)"), FREE, D),
+        (("L-14 Schulungen", "L-14 Training courses", "L-14 Eğitimler"), ("pauschal je Kurs oder Tag", "fixed per course or day", "kurs ya da gün başına sabit"), E),
+        (("L-15 Team-Befähigung", "L-15 Team enablement", "L-15 Ekip yetkinleştirme"), FIX, E),
     ]
     fees_rows = "".join(row(r, html=True) for r in fees)
 

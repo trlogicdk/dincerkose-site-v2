@@ -65,6 +65,9 @@ class Page:
             f.write(f"window.I18N_EXTRA = {body};\n")
 
 
+BANNER = """  <div class="construction" role="note"><div class="container"><strong data-i18n="ucTitle">Im Aufbau</strong> <span data-i18n="ucText">Diese Website befindet sich im Aufbau. Inhalte und Leistungen sind noch nicht endgültig.</span></div></div>"""
+ROBOTS = '\n  <meta name="robots" content="noindex, nofollow">'
+
 NAV = [
     ("leistungen.html", "navServices", "Leistungen"),
     ("transparenz.html", "navTransparency", "Preise & Daten"),
@@ -83,6 +86,7 @@ def header(current):
         links.append(f'<a href="{href}"{cls}{cur} data-i18n="{key}">{esc(label)}</a>')
     nav = "\n        ".join(links)
     return f"""  <a class="skip-link" href="#main" data-i18n="skip">Zum Inhalt</a>
+{BANNER}
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="Dincer Kose"><strong>Dincer Kose</strong><span data-i18n="role">Projektsteuerung &amp; Terminplanung</span></a>
@@ -110,7 +114,7 @@ def write_page(page, title_tri, desc_de, body, current, extra_head=""):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="{CSP}">
   <meta name="description" content="{_html.escape(desc_de)}">
-  <meta name="theme-color" content="#17201f">
+  <meta name="theme-color" content="#17201f">{ROBOTS}
   <title>{esc(title_tri[0])}</title>
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">

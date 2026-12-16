@@ -120,3 +120,8 @@
 @media(max-width:860px){.cards{grid-template-columns:1fr}.principles{grid-template-columns:1fr}.facts{grid-template-columns:1fr}.report-meta{grid-template-columns:1fr 1fr}.steps>li{grid-template-columns:1fr;gap:6px}.verdict{grid-template-columns:1fr}}
 @media print{.back-link,.languages,.menu-button{display:none!important}.fictional{border:1px solid #6b4e00}.chart,.data-table{break-inside:avoid}}
 .page-hero+.section{padding-top:56px}
+.construction{background:#fff3cd;border-bottom:1px solid #e9d48a;color:#5c4400;font-size:13px}
+.construction .container{padding-top:9px;padding-bottom:9px}
+.construction strong{margin-right:6px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.steps.coded>li::before{content:attr(data-code);white-space:nowrap}
+.cert-list{margin:6px 0 0;padding-left:18px;color:#34403e;font-size:14px}.cert-list li{margin:4px 0}

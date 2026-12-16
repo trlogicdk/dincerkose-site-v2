@@ -43,9 +43,9 @@ const text = {
 
 // Shared navigation and footer labels for all pages (v2).
 const shared = {
-  de:{navServices:'Leistungen',navTransparency:'Preise & Daten',navSamples:'Beispielberichte',footNote:'Alle Beispielberichte beruhen auf einem fiktiven Projekt.'},
-  en:{navServices:'Services',navTransparency:'Fees & data',navSamples:'Sample reports',footNote:'All sample reports are based on a fictitious project.'},
-  tr:{navServices:'Hizmetler',navTransparency:'Ücret ve veri',navSamples:'Örnek raporlar',footNote:'Tüm örnek raporlar kurgusal bir projeye dayanır.'}
+  de:{navServices:'Leistungen',navTransparency:'Preise & Daten',navSamples:'Beispielberichte',footNote:'Alle Beispielberichte beruhen auf einem fiktiven Projekt.',ucTitle:'Im Aufbau',ucText:'Diese Website befindet sich im Aufbau. Inhalte und Leistungen sind noch nicht endgültig.'},
+  en:{navServices:'Services',navTransparency:'Fees & data',navSamples:'Sample reports',footNote:'All sample reports are based on a fictitious project.',ucTitle:'Under construction',ucText:'This website is under construction. Content and services are not yet final.'},
+  tr:{navServices:'Hizmetler',navTransparency:'Ücret ve veri',navSamples:'Örnek raporlar',footNote:'Tüm örnek raporlar kurgusal bir projeye dayanır.',ucTitle:'Yapım aşamasında',ucText:'Bu site yapım aşamasındadır. İçerik ve hizmetler henüz kesinleşmemiştir.'}
 };
 for (const l of Object.keys(text)) Object.assign(text[l], shared[l]);
 

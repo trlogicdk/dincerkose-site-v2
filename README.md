@@ -13,7 +13,7 @@ Punkte unten nicht erledigt sind – auch Vorschau-Deployments von Nebenzweigen 
 | Datei | Inhalt |
 | --- | --- |
 | `index.html` | Startseite: Ablauf, Grundsätze, DCMA-Check, Beispielberichte, Weiterbildung, Profil, Kontakt |
-| `leistungen.html` | Acht Leistungen von Terminplan-Check bis Begleitung im Streitfall, Methoden, „Keine Rechtsberatung“ |
+| `leistungen.html` | 15 nummerierte Leistungen (L-01 … L-15) in drei Bereichen: Terminplanung/Projektsteuerung, Verzögerung/Nachträge, Werkzeuge/Weiterbildung |
 | `transparenz.html` | Preise mit Obergrenze, Datentabelle, Konfliktprüfung, Reproduzierbarkeit |
 | `beispiele.html` | Übersicht der Beispielberichte (fiktives Projekt „Wohnanlage Lindenhof“) |
 | `bericht-terminplan.html` | Beispiel: Terminplan-Gesundheitsbericht (DCMA-14) |
@@ -36,6 +36,13 @@ Gemeinsame Texte (Navigation, Formular, Fußzeile) stehen in `script.js`.
 ## Vor dem Veröffentlichen – Checkliste
 
 Alle offenen Stellen sind auf den Seiten **gelb markiert** (`class="placeholder"`).
+
+- [ ] **Freigabe durch den Arbeitgeber** je Leistung (L-01 … L-15) einholen; nicht freigegebene Leistungen in
+      `tools/p_services.py` und `tools/p_transparency.py` entfernen.
+- [ ] **„Im Aufbau“-Hinweis entfernen:** `BANNER` in `tools/sitebuild.py` leeren und den Block
+      `<div class="construction">` in `dcma.html`, `impressum.html`, `datenschutz.html` löschen.
+- [ ] **Indexierung wieder erlauben:** `ROBOTS` in `tools/sitebuild.py` leeren, `<meta name="robots" content="noindex, nofollow">`
+      in den drei festen Seiten löschen, `robots.txt` auf `Allow: /` mit Sitemap zurücksetzen.
 
 - [ ] **Arbeitgeber/Compliance:** Beratungsleistungen erst veröffentlichen, wenn die Nebentätigkeit geklärt ist
       (bisherige Live-Seite nennt bewusst nur Weiterbildung und kostenlose Werkzeuge).
